@@ -1,0 +1,321 @@
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--line);
+  background: #09090bf1;
+  backdrop-filter: blur(15px);
+}
+.headerInner {
+  min-height: calc(var(--header-height) - 1px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(10px, 2vw, 34px);
+}
+.desktopNav,
+.headerTools {
+  display: flex;
+  align-items: center;
+}
+.desktopNav {
+  gap: clamp(14px, 2.1vw, 36px);
+}
+.desktopNav a,
+.mobileNav a:not(:global(.button)) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.desktopNav a[data-active='true'],
+.mobileNav a[data-active='true'],
+.desktopNav a:hover,
+.mobileNav a:hover {
+  color: var(--text);
+}
+.desktopNav a[data-active='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -14px;
+  height: 2px;
+  background: var(--accent);
+}
+.headerTools {
+  justify-self: end;
+  gap: 10px;
+}
+.headerCta {
+  white-space: nowrap;
+  min-height: 42px;
+  padding-inline: 12px;
+  font-size: 0.78rem;
+}
+.headerCta svg {
+  width: 14px;
+  height: 14px;
+}
+.languages {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+.language {
+  color: var(--muted);
+  border-radius: 5px;
+  font: 500 0.72rem/1 var(--font-mono);
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 36px;
+}
+.language[aria-current='true'] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+}
+.language:hover {
+  color: var(--text);
+}
+.iconButton {
+  border-radius: 7px;
+  color: var(--muted);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.iconButton:hover {
+  background: var(--card);
+  color: var(--text);
+}
+.mobileToggle,
+.mobileNav {
+  display: none;
+}
+
+.palette {
+  position: fixed;
+  inset: 0;
+  margin: min(15vh, 105px) auto auto;
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(74svh, 620px);
+  overflow: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 25px 100px #000b;
+}
+.palette::backdrop {
+  background: #000a;
+  backdrop-filter: blur(4px);
+}
+.palette[open] {
+  animation: palette-in 170ms ease-out;
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    translate: 0 -7px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.paletteBar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px 7px 17px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.paletteBar > svg {
+  flex: none;
+}
+.paletteBar input {
+  min-width: 0;
+  flex: 1;
+  min-height: 44px;
+  background: none;
+  color: var(--text);
+  border-radius: 4px;
+}
+.paletteList {
+  padding: 8px;
+}
+.paletteList :is(a, li:not(:has(a))) {
+  min-height: 44px;
+  padding: 7px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 6px;
+}
+.paletteList a:hover,
+.paletteList a:focus-visible {
+  background: var(--card);
+}
+.paletteList a svg {
+  color: var(--accent);
+  flex: none;
+}
+.paletteNote {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+  padding: 10px 15px;
+  font-size: 0.73rem;
+}
+.paletteNote kbd {
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+}
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 35;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.backTop {
+  position: fixed;
+  z-index: 20;
+  right: max(14px, calc(var(--gutter) / 2));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--accent);
+}
+.backTop[hidden] {
+  display: none;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.footerGrid {
+  padding-block: clamp(37px, 6vw, 76px);
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr;
+  gap: 28px 46px;
+}
+.footerDescription {
+  margin-top: 11px;
+  max-width: 29ch;
+  color: var(--muted);
+}
+.footerNav > p,
+.footerContact > p {
+  margin-bottom: 11px;
+}
+.footerGrid ul a {
+  min-height: 38px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.87rem;
+}
+.footerGrid a:hover,
+.footerBottom a:hover {
+  color: var(--accent);
+}
+.footerContact ul {
+  margin-bottom: 11px;
+}
+.footerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 24px;
+  border-top: 1px solid var(--line);
+  min-height: 63px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.footerBottom > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footerBottom > div {
+  margin-left: auto;
+}
+
+@media (max-width: 1120px) {
+  .desktopNav {
+    display: none;
+  }
+  .headerInner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .mobileToggle {
+    display: inline-grid;
+  }
+  .mobileNav:not([hidden]) {
+    display: grid;
+    gap: 3px;
+    padding-block: 8px 18px;
+    border-top: 1px solid var(--line);
+  }
+  .mobileNav a:not(:global(.button)) {
+    color: var(--text);
+  }
+  .mobileNav a[data-active='true']:not(:global(.button)) {
+    color: var(--accent);
+  }
+  .mobileNav :global(.button) {
+    justify-self: start;
+  }
+}
+@media (max-width: 700px) {
+  .headerCta {
+    display: none;
+  }
+  .headerTools {
+    gap: 3px;
+  }
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 12px;
+  }
+  .footerGrid > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 385px) {
+  .headerInner {
+    gap: 3px;
+  }
+  .headerTools {
+    gap: 0;
+  }
+  .language {
+    min-width: 29px;
+  }
+  .footerBottom {
+    column-gap: 12px;
+  }
+  .footerBottom > div {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,94 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.card {
+  grid-column: span 2;
+  padding: clamp(16px, 2.25vw, 29px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.card:nth-child(4),
+.card:nth-child(5) {
+  grid-column: span 3;
+}
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.cardHead svg {
+  color: var(--accent);
+  flex: none;
+}
+.cardHead h3 {
+  margin-right: auto;
+  font: 600 clamp(1.06rem, 1.55vw, 1.35rem)/1.18 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.chips,
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chips > li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: var(--background);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font: 0.72rem/1.5 var(--font-mono);
+}
+.chips i,
+.legend i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chips [data-level='learning'] i,
+.legend [data-level='learning'] i {
+  background: #98a7dd;
+}
+.chips [data-level='planned'] i,
+.legend [data-level='planned'] i {
+  border: 1px solid #aaaab2;
+  background: transparent;
+}
+.legend {
+  gap: 9px 20px;
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+@media (max-width: 790px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card,
+  .card:nth-child(4) {
+    grid-column: auto;
+  }
+  .card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 485px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

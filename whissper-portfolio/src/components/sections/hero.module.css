@@ -1,0 +1,222 @@
+.hero {
+  position: relative;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 65px);
+  align-items: center;
+  padding-block: clamp(45px, 6.4vw, 100px) clamp(42px, 5vw, 72px);
+}
+.copy {
+  min-width: 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  margin-bottom: clamp(21px, 3vw, 35px);
+}
+.kicker .slash {
+  font: 0.83rem var(--font-mono);
+  color: #777780;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.29vw, 5.18rem);
+  font-weight: 600;
+  letter-spacing: -0.071em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+.title em {
+  display: block;
+  color: var(--accent);
+  font-style: normal;
+}
+.description {
+  max-width: 45ch;
+  margin-top: clamp(21px, 2.45vw, 35px);
+  color: var(--muted);
+  font-size: clamp(0.97rem, 1.22vw, 1.12rem);
+  line-height: 1.68;
+}
+.actions {
+  margin-top: clamp(22px, 3vw, 37px);
+}
+.actions a {
+  min-height: 50px;
+  padding-inline: 18px;
+}
+
+.board {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  min-width: 0;
+  min-height: 240px;
+  aspect-ratio: 1.15;
+  align-items: center;
+  border: 1px solid #293028;
+  border-radius: 12px;
+  background-color: #0e110e;
+  background-image:
+    linear-gradient(#a2bb8810 1px, transparent 1px),
+    linear-gradient(90deg, #a2bb8810 1px, transparent 1px),
+    radial-gradient(ellipse at 48% 55%, #202c18, transparent 72%);
+  background-size:
+    32px 32px,
+    32px 32px,
+    100% 100%;
+  background-position: center;
+}
+.board::after {
+  position: absolute;
+  z-index: -1;
+  inset: 9px;
+  content: '';
+  border: 1px solid #a2bb8811;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.boardTop,
+.boardBottom {
+  position: absolute;
+  z-index: 1;
+  inset-inline: clamp(15px, 1.7vw, 26px);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #98a58f;
+  font: 500 0.65rem/1.35 var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.boardTop {
+  top: clamp(15px, 1.7vw, 24px);
+}
+.boardBottom {
+  bottom: clamp(15px, 1.7vw, 24px);
+}
+.boardTop > span,
+.boardBottom > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cross {
+  color: var(--accent);
+  font-size: 0.9rem;
+  line-height: 0.8;
+}
+.svg {
+  width: 100%;
+  height: auto;
+}
+.mesh {
+  transform-origin: 50% 50%;
+  transform: translate(var(--shift-x, 0), var(--shift-y, 0)) rotate(var(--roll, 0deg));
+  transition: transform 230ms cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+.particle {
+  opacity: 0.48;
+  animation: pulse 5.8s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+.ruler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 57px;
+  gap: 14px;
+  border-block: 1px solid var(--line);
+}
+.ruler > a,
+.ruler > span {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ruler a:hover {
+  color: var(--accent);
+}
+.ruler a svg {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+    gap: 24px;
+  }
+  .title {
+    font-size: clamp(2.45rem, 5.35vw, 4.7rem);
+  }
+  .boardTop,
+  .boardBottom {
+    font-size: 0.59rem;
+  }
+}
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-block: 46px 25px;
+  }
+  .title {
+    font-size: clamp(2.43rem, 8.9vw, 4.1rem);
+    text-wrap: initial;
+    line-height: 1.02;
+  }
+  .description {
+    max-width: 52ch;
+  }
+  .board {
+    aspect-ratio: 1.55;
+    min-height: 201px;
+  }
+  .svg {
+    margin: -7% auto;
+    max-width: 520px;
+  }
+  .particle {
+    animation: none;
+  }
+  .rings,
+  .particle:nth-child(2n) {
+    display: none;
+  }
+  .ruler {
+    min-height: 49px;
+  }
+}
+@media (max-width: 390px) {
+  .board {
+    width: 100%;
+  }
+  .kicker {
+    column-gap: 8px;
+  }
+  .kicker .slash {
+    display: none;
+  }
+  .kicker > :global(.status) {
+    flex-basis: 100%;
+  }
+  .actions a {
+    flex: 1 1 100%;
+  }
+  .ruler > span {
+    display: none;
+  }
+}

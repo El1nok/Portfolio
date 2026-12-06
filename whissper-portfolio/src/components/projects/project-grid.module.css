@@ -1,0 +1,318 @@
+.section {
+  width: 100%;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: clamp(32px, 8vw, 150px);
+  align-items: end;
+  margin-bottom: 52px;
+}
+
+.header h2 {
+  max-width: 720px;
+  margin: 15px 0 0;
+  color: var(--text, #f4f4f5);
+  font-family: var(--font-display, inherit);
+  font-size: clamp(2.2rem, 5vw, 5.2rem);
+  font-weight: 450;
+  letter-spacing: -0.07em;
+  line-height: 0.98;
+}
+
+.header p {
+  max-width: 360px;
+  margin: 0 0 3px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1px;
+  border-top: 1px solid var(--line, #27272a);
+  border-left: 1px solid var(--line, #27272a);
+  background: var(--line, #27272a);
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 37px);
+  border-right: 1px solid var(--line, #27272a);
+  border-bottom: 1px solid var(--line, #27272a);
+  background: var(--card, #151518);
+  transition: background-color 200ms ease;
+}
+
+.card:hover {
+  background: #19191d;
+}
+
+.cardLead {
+  grid-row: span 2;
+}
+
+.cardMeta,
+.cardHeading,
+.cardFooter,
+.cardActions,
+.stack,
+.status,
+.detailLink,
+.externalLink {
+  display: flex;
+  align-items: center;
+}
+
+.cardMeta {
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 20px;
+  color: var(--muted, #a1a1ab);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.category {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  flex: 0 0 auto;
+  gap: 6px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.statusimplemented {
+  color: var(--accent, #c6f47b);
+}
+
+.statusin-development {
+  color: #e6ca82;
+}
+
+.statusconcept {
+  color: #b6a8c9;
+}
+
+.cardHeading {
+  gap: 14px;
+  margin-top: 23px;
+}
+
+.index {
+  color: var(--muted, #a1a1ab);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.card h2,
+.card h3 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text, #f4f4f5);
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.35rem, 2.8vw, 2.45rem);
+  font-weight: 470;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.description {
+  max-width: 540px;
+  min-height: 3.3em;
+  margin: 14px 0 25px;
+  color: var(--muted, #a1a1ab);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.card > :global(.artwork) {
+  margin-top: auto;
+}
+
+.cardFooter {
+  min-width: 0;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.stack {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stack span {
+  padding: 5px 7px;
+  border: 1px solid var(--line, #27272a);
+  color: var(--muted, #a1a1ab);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  line-height: 1;
+}
+
+.cardActions {
+  min-width: 0;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 11px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.detailLink,
+.externalLink {
+  flex: 0 0 auto;
+  gap: 5px;
+  color: var(--text, #f4f4f5);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.externalLink {
+  color: var(--muted, #a1a1ab);
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.externalLink:hover,
+.externalLink:focus-visible {
+  color: var(--accent, #c6f47b);
+}
+
+.detailLink span {
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.detailLink:hover span,
+.detailLink:focus-visible span {
+  border-color: var(--accent, #c6f47b);
+  color: var(--accent, #c6f47b);
+}
+
+.detailLink svg {
+  transition: transform 180ms ease;
+}
+
+.detailLink:hover svg,
+.detailLink:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+
+.emptyState {
+  padding: 50px 0;
+  border-top: 1px solid var(--line, #27272a);
+  color: var(--muted, #a1a1ab);
+}
+
+@media (max-width: 900px) {
+  .header {
+    gap: 35px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .card h2,
+  .card h3 {
+    font-size: clamp(1.25rem, 3.5vw, 2rem);
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .stack span {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .header p {
+    max-width: 520px;
+    margin-top: 18px;
+  }
+
+  .grid {
+    display: block;
+    border-right: 1px solid var(--line, #27272a);
+  }
+
+  .card,
+  .cardLead {
+    display: flex;
+    min-height: auto;
+  }
+
+  .card + .card {
+    border-top: 0;
+  }
+
+  .description {
+    min-height: 0;
+    max-width: 620px;
+  }
+
+  .cardFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cardActions {
+    width: 100%;
+    align-items: flex-end;
+  }
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 18px 15px;
+  }
+
+  .cardMeta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cardHeading {
+    gap: 9px;
+    margin-top: 18px;
+  }
+
+  .card h2,
+  .card h3 {
+    font-size: 1.45rem;
+  }
+}

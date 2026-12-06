@@ -1,0 +1,142 @@
+.featured {
+  padding-top: clamp(48px, 6vw, 80px);
+}
+.aboutTeaser {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: end;
+  gap: 18px 52px;
+}
+.aboutTeaser > :global(.section-head) {
+  margin: 0;
+}
+.aboutTeaser > div > a {
+  margin-top: 12px;
+}
+.aboutBody {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 28px clamp(35px, 7vw, 110px);
+}
+.aboutCopy {
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+  color: var(--muted);
+}
+.aboutCopy > :global(.lead) {
+  color: var(--text);
+}
+.portrait {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.signature {
+  min-width: 0;
+  padding: clamp(19px, 4vw, 48px);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 35px;
+  border: 1px solid #364034;
+  border-radius: 13px;
+  background: #111610;
+}
+.signatureWord {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  color: var(--accent);
+  font: 650 clamp(1.65rem, 4.2vw, 4rem)/1 var(--font-display);
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+.signatureWord svg {
+  width: 25px;
+  height: 25px;
+  flex: none;
+}
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.principles article {
+  border: 1px solid var(--line);
+  padding: clamp(18px, 2.6vw, 34px);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.principles article > svg {
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.principles h3 {
+  font: 600 clamp(1.22rem, 2vw, 1.7rem)/1.2 var(--font-display);
+  letter-spacing: -0.04em;
+}
+.principles p {
+  margin-top: 9px;
+  color: var(--muted);
+}
+.errorPage {
+  min-height: min(660px, 72svh);
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 20px 50px;
+  padding-block: 50px;
+}
+.errorCode {
+  font: 650 clamp(5rem, 17vw, 16rem)/0.87 var(--font-display);
+  letter-spacing: -0.095em;
+  color: var(--accent);
+}
+.errorPage h1 {
+  margin-top: 12px;
+}
+.errorPage .errorNote {
+  margin-block: 17px 24px;
+}
+.prose {
+  max-width: min(calc(100% - var(--gutter) * 2), 760px);
+  margin-inline: auto;
+  display: grid;
+  gap: 23px;
+}
+.prose h2 {
+  font: 600 1.45rem/1.2 var(--font-display);
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.prose p {
+  color: var(--muted);
+}
+.prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+}
+.prose aside {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 14px 18px;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .aboutTeaser,
+  .aboutBody,
+  .principles,
+  .errorPage {
+    grid-template-columns: 1fr;
+  }
+  .errorPage {
+    align-content: center;
+  }
+}

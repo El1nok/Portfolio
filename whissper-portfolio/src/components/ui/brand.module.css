@@ -1,0 +1,18 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  width: fit-content;
+  font: 700 1.06rem/1 var(--font-display);
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.dot {
+  color: var(--accent);
+}
